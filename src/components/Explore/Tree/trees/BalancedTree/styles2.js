@@ -92,6 +92,10 @@ export const StyledTree = styled.div`
     background: white;
   }
 
+  .gb-tree-taxon-branch {
+    background: #777;
+  }
+
   .gb-tree-content-node {
     margin: .25em 0;
     position: relative;
