@@ -130,6 +130,8 @@ function SampleTree({ onNodeEnter, onNodeLeave, highlighted, highlightedLeaf, on
   const visibleNames = elementHeight >= visibleNamesThreshold;
   node.children = node.children || [];
   const childrenLength = node.children.length;
+  const hasTaxonLabel = typeof node.leafIndex === 'undefined' && node.taxonKey != null;
+  const markerClass = `gb-tree-hover-title gb-tree-color ${childrenLength === 0 ? 'gb-tree-leaf-color' : ''} ${hasTaxonLabel ? 'gb-tree-taxon-branch' : ''}`;
   const depth = node.branch_length * multiplier || 0;
   // const titleProp = !visibleNames ? { gbtitle: nodeTitle } : {};
   const treeProps = {
@@ -147,7 +149,7 @@ function SampleTree({ onNodeEnter, onNodeLeave, highlighted, highlightedLeaf, on
       className="gb-tree-node">
       <span className="gb-tree-pipe" style={{ width: depth }}></span>
       <span onClick={e => onToggle({ selected: node.key })}
-        className={`gb-tree-hover-title gb-tree-color ${childrenLength === 0 ? 'gb-tree-leaf-color' : ''}`}
+        className={markerClass}
         style={{
           backgroundColor: isHighlighted ? isHighlighted.color : null,
           boxShadow: isHighlightedLeaf ? '0 0 0 2px #ff6868' : null
@@ -180,7 +182,7 @@ function SampleTree({ onNodeEnter, onNodeLeave, highlighted, highlightedLeaf, on
   >
     <span className="gb-tree-pipe" style={{ width: depth }}></span>
     <span onClick={e => onToggle({ selected: node.key })}
-      className={`gb-tree-hover-title gb-tree-color ${childrenLength === 0 ? 'gb-tree-leaf-color' : ''}`}
+      className={markerClass}
       style={{
         backgroundColor: isHighlighted ? isHighlighted.color : null,
         boxShadow: isHighlightedLeaf ? '0 0 0 2px #ff6868' : null
